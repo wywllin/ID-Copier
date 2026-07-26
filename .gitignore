@@ -1,0 +1,53 @@
+*.bak
+# eclipse
+bin
+logs/
+*.log
+log*.ndjson
+*.launch
+.settings
+.metadata
+.classpath
+.project
+.conda
+
+
+logs/debug.log
+logs/latest.log
+logs/test.log
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+**/.idea/**
+.idea.bak
+.idea.bak.*
+
+# gradle
+build
+.gradle
+
+# Rust
+
+target/
+platform/cli/sfm-propagate-changes/tracy/
+
+# other
+eclipse
+platform/minecraft/run/
+runClient
+runClientSmoke
+runData
+runTest
+runGameTest
+ignore/
+
+# Files from Forge MDK
+forge*changelog.txt
+
+runServer
+runs
+runClientPuppet
+run_client_puppet
