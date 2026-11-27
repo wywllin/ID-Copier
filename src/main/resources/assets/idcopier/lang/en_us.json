@@ -1,5 +1,5 @@
 {
   "key.categories.idcopier": "ID Copier",
-  "key.idcopier.copy": "Copy ID",
+  "key.idcopier.copy": "Copy Item/Fluid/Chemical ID",
   "message.idcopier.copied": "Copied ID: "
 }

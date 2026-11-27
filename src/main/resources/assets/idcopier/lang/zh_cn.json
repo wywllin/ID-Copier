@@ -1,5 +1,5 @@
 {
   "key.categories.idcopier": "ID 复制器",
-  "key.idcopier.copy": "复制物品/流体 ID",
+  "key.idcopier.copy": "复制物品/流体/化学品 ID",
   "message.idcopier.copied": "已复制 ID: "
 }

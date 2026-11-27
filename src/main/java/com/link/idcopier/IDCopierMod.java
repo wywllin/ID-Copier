@@ -1,14 +1,18 @@
 package com.link.idcopier;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -18,13 +22,10 @@ import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.HoverEvent;
-import net.minecraft.network.chat.Style;
-
-@Mod("idcopier")
+@Mod(value = IDCopierMod.MOD_ID, dist = Dist.CLIENT)
 public class IDCopierMod {
+    public static final String MOD_ID = "idcopier";
+
     public static final KeyMapping COPY_KEY = new KeyMapping(
             "key.idcopier.copy",
             GLFW.GLFW_KEY_C,
@@ -74,9 +75,14 @@ public class IDCopierMod {
             }
         }
 
-        // 2. JEI Integration
+        // 2. JEI Integration (Items, Fluids, Chemicals, and other JEI ingredients)
         if (id == null && ModList.get().isLoaded("jei")) {
             id = getJeiHover(screen, mouseX, mouseY);
+        }
+
+        // 3. Mekanism GUI Fallback (when JEI is absent or disabled alongside EMI)
+        if (id == null && ModList.get().isLoaded("mekanism")) {
+            id = getMekanismHover(screen, mouseX, mouseY);
         }
 
         if (id != null) {
@@ -100,6 +106,14 @@ public class IDCopierMod {
     private String getJeiHover(Screen screen, double mouseX, double mouseY) {
         try {
             return JEIIntegration.getHoveredId(screen, mouseX, mouseY);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
+    private String getMekanismHover(Screen screen, double mouseX, double mouseY) {
+        try {
+            return MekanismIntegration.getHoveredId(screen, mouseX, mouseY);
         } catch (Throwable t) {
             return null;
         }
