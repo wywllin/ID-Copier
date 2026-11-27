@@ -1,9 +1,9 @@
 package com.link.idcopier;
 
 import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.forge.ForgeTypes;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.ITypedIngredient;
-import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.runtime.IClickableIngredient;
 import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
@@ -11,7 +11,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidStack;
 
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -41,12 +41,12 @@ public class JEIIntegration {
             }
 
             // Check Fluid
-            Optional<FluidStack> fluidStackOpt = typedIngredient.getIngredient(NeoForgeTypes.FLUID_STACK);
+            Optional<FluidStack> fluidStackOpt = typedIngredient.getIngredient(ForgeTypes.FLUID_STACK);
             if (fluidStackOpt.isPresent() && !fluidStackOpt.get().isEmpty()) {
                 return BuiltInRegistries.FLUID.getKey(fluidStackOpt.get().getFluid()).toString();
             }
 
-            // Generic fallback (e.g. Mekanism ChemicalStack and other modded JEI ingredients)
+            // Generic fallback (e.g. Mekanism Gas/Infuse/Pigment/Slurry and other modded JEI ingredients)
             return extractIngredientId(runtime.getIngredientManager(), typedIngredient);
         }
 

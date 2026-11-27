@@ -11,7 +11,7 @@ public class IDCopierJeiPlugin implements IModPlugin {
 
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(IDCopierMod.MOD_ID, "plugin");
+        return new ResourceLocation(IDCopierMod.MOD_ID, "plugin");
     }
 
     @Override
